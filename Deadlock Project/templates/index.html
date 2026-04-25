@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deadlock Intelligence Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Operating Systems | Resource Scheduling | Graph Analytics</p>
+                <h1>Deadlock Intelligence Studio</h1>
+                <p class="hero-text">
+                    A polished simulator for demonstrating safe-state analysis, wait-for graph deadlock detection,
+                    and resource allocation strategy in a classroom or portfolio setting.
+                </p>
+                <div class="hero-actions">
+                    <button id="analyzeButton" class="primary-button">Analyze System</button>
+                    <button id="resetButton" class="ghost-button">Reset Custom Input</button>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <div class="hero-stat">
+                    <span class="stat-label">Analysis Modes</span>
+                    <strong>Banker + Wait-For Graph</strong>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-label">Presentation Value</span>
+                    <strong>Interactive + Explainable</strong>
+                </div>
+                <div class="hero-stat">
+                    <span class="stat-label">Project Goal</span>
+                    <strong>Resume-Ready Demo</strong>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-kicker">Ready-Made Examples</p>
+                        <h2>Scenario Library</h2>
+                    </div>
+                    <p class="section-note">Load a curated case, then edit it live for your own demo.</p>
+                </div>
+                <div id="scenarioGrid" class="scenario-grid"></div>
+            </section>
+
+            <section class="editor-grid">
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">System Input</p>
+                            <h2>Processes & Resources</h2>
+                        </div>
+                        <div class="compact-actions">
+                            <button id="addProcessButton" class="mini-button">Add Process</button>
+                            <button id="addResourceButton" class="mini-button">Add Resource</button>
+                        </div>
+                    </div>
+
+                    <div class="controls-row">
+                        <label>
+                            Process Names
+                            <input id="processNamesInput" type="text" placeholder="P0, P1, P2">
+                        </label>
+                        <label>
+                            Available Resources
+                            <input id="availableInput" type="text" placeholder="3, 3, 2">
+                        </label>
+                    </div>
+
+                    <div class="matrix-stack">
+                        <div>
+                            <h3>Allocation Matrix</h3>
+                            <div id="allocationMatrix"></div>
+                        </div>
+                        <div>
+                            <h3>Maximum Need Matrix</h3>
+                            <div id="maxNeedMatrix"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">Dependency Model</p>
+                            <h2>Wait-For Graph</h2>
+                        </div>
+                        <p class="section-note">Enter comma-separated neighbors for each process.</p>
+                    </div>
+                    <div id="graphEditor" class="graph-editor"></div>
+                </section>
+            </section>
+
+            <section class="results-grid">
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">System Status</p>
+                            <h2>Executive Summary</h2>
+                        </div>
+                    </div>
+                    <div id="summaryCards" class="summary-cards"></div>
+                    <div id="statusBanner" class="status-banner status-neutral">
+                        Run an analysis to generate your dashboard summary.
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">Why It Matters</p>
+                            <h2>Interpretation</h2>
+                        </div>
+                    </div>
+                    <ul id="insightsList" class="insights-list"></ul>
+                </section>
+            </section>
+
+            <section class="results-grid">
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">Banker Analysis</p>
+                            <h2>Safe Sequence & Need Matrix</h2>
+                        </div>
+                    </div>
+                    <div id="sequencePanel" class="sequence-panel"></div>
+                    <div id="needMatrixPanel"></div>
+                    <div id="stepTimeline" class="step-timeline"></div>
+                </section>
+
+                <section class="panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-kicker">Graph Analysis</p>
+                            <h2>Cycle Detection</h2>
+                        </div>
+                    </div>
+                    <div id="graphSummary" class="graph-summary"></div>
+                    <div id="cycleList" class="cycle-list"></div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        window.__SCENARIOS__ = {{ scenarios | tojson }};
+    </script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
